@@ -1,0 +1,1079 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rulkosify – Daftar Harga Nokos WA</title>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+  <style>
+    /* ══════ THEME VARIABLES ══════ */
+    :root {
+      --blue-deep: #0a1f6e;
+      --blue-mid: #1a3fcb;
+      --blue-bright: #2563eb;
+      --blue-neon: #3b82f6;
+      --blue-light: #dbeafe;
+      --green-wa: #25d366;
+      --green-dark: #128c7e;
+      --gold: #f59e0b;
+
+      /* Light mode */
+      --bg: #f0f5ff;
+      --surface: #ffffff;
+      --surface-2: #f8faff;
+      --border: #dbeafe;
+      --text: #0a1f6e;
+      --text-body: #1e293b;
+      --text-muted: #64748b;
+      --row-hover: #f5f9ff;
+      --shadow-lg: 0 20px 60px rgba(10,31,110,.15);
+      --shadow-card: 0 4px 20px rgba(10,31,110,.09);
+      --input-bg: #f8faff;
+      --input-border: #c7d9fb;
+    }
+
+    [data-theme="dark"] {
+      --bg: #060e24;
+      --surface: #0d1b3e;
+      --surface-2: #0f2050;
+      --border: #1e3a7a;
+      --text: #e2eaff;
+      --text-body: #c7d9fb;
+      --text-muted: #7a96cc;
+      --row-hover: #111f4a;
+      --shadow-lg: 0 20px 60px rgba(0,0,0,.5);
+      --shadow-card: 0 4px 20px rgba(0,0,0,.35);
+      --input-bg: #0d1b3e;
+      --input-border: #1e3a7a;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      overflow-x: hidden;
+      transition: background .3s, color .3s;
+    }
+
+    /* ══════ THEME TOGGLE ══════ */
+    .theme-toggle {
+      width: 44px;
+      height: 24px;
+      background: rgba(255,255,255,.18);
+      border: 2px solid rgba(255,255,255,.35);
+      border-radius: 50px;
+      cursor: pointer;
+      position: relative;
+      transition: background .3s;
+      flex-shrink: 0;
+    }
+    .theme-toggle::after {
+      content: '☀️';
+      position: absolute;
+      left: 2px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 13px;
+      transition: left .3s;
+      line-height: 1;
+    }
+    [data-theme="dark"] .theme-toggle::after {
+      content: '🌙';
+      left: calc(100% - 20px);
+    }
+
+    /* ══════ STICKY NAV ══════ */
+    .sticky-nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(10,31,110,.92);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(255,255,255,.12);
+    }
+    [data-theme="dark"] .sticky-nav {
+      background: rgba(6,14,36,.95);
+      border-bottom: 1px solid rgba(255,255,255,.07);
+    }
+    .sticky-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 40px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .nav-link {
+      padding: 14px 16px;
+      color: rgba(255,255,255,.75);
+      font-size: 13px;
+      font-weight: 600;
+      text-decoration: none;
+      border-bottom: 2px solid transparent;
+      transition: color .2s, border-color .2s;
+      white-space: nowrap;
+    }
+    .nav-link:hover, .nav-link.active { color: #fff; border-bottom-color: var(--green-wa); }
+    .nav-spacer { flex: 1; }
+
+    /* ══════ HERO ══════ */
+    .hero {
+      background: linear-gradient(135deg, #0a1f6e 0%, #1a3fcb 45%, #2563eb 100%);
+      position: relative;
+      overflow: hidden;
+      padding: 0 0 56px;
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 60% 50% at 80% 20%, rgba(59,130,246,.28) 0%, transparent 70%),
+        radial-gradient(ellipse 40% 60% at 10% 80%, rgba(37,99,235,.22) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .blob { position: absolute; border-radius: 50%; filter: blur(70px); opacity: .18; pointer-events: none; }
+    .blob-1 { width: 400px; height: 400px; background: #60a5fa; top: -120px; right: -80px; }
+    .blob-2 { width: 300px; height: 300px; background: #3b82f6; bottom: 0; left: -60px; }
+
+    nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 20px 40px;
+      position: relative;
+      z-index: 10;
+    }
+    .logo { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+    .logo-icon {
+      width: 42px; height: 42px; background: #fff; border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 22px; font-weight: 900; color: var(--blue-bright);
+      box-shadow: 0 4px 14px rgba(0,0,0,.2);
+    }
+    .logo-text { color: #fff; }
+    .logo-text strong { font-size: 20px; font-weight: 800; display: block; line-height: 1.1; }
+    .logo-text span { font-size: 11px; font-weight: 500; opacity: .8; letter-spacing: .03em; }
+
+    .nav-cta { display: flex; align-items: center; gap: 12px; }
+    .btn-wa {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 10px 22px; background: var(--green-wa); color: #fff;
+      font-weight: 700; font-size: 14px; border-radius: 50px;
+      text-decoration: none; transition: transform .2s, box-shadow .2s;
+      box-shadow: 0 4px 14px rgba(37,211,102,.35);
+    }
+    .btn-wa:hover { transform: translateY(-2px); box-shadow: 0 8px 22px rgba(37,211,102,.45); }
+
+    .hero-body {
+      max-width: 1100px; margin: 0 auto; padding: 40px 40px 0;
+      display: grid; grid-template-columns: 1fr auto;
+      align-items: center; gap: 40px; position: relative; z-index: 5;
+    }
+    .hero-tag {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(255,255,255,.15); border: 1px solid rgba(255,255,255,.25);
+      backdrop-filter: blur(8px); color: #fff; font-size: 12px; font-weight: 600;
+      padding: 6px 14px; border-radius: 50px; letter-spacing: .06em;
+      text-transform: uppercase; margin-bottom: 18px;
+    }
+    .hero-tag span { color: var(--green-wa); }
+    h1 { font-size: clamp(38px,6vw,72px); font-weight: 900; color: #fff; line-height: 1; letter-spacing: -.02em; }
+    h1 em { font-style: normal; color: #60a5fa; }
+    .hero-sub { margin-top: 14px; color: rgba(255,255,255,.72); font-size: 16px; font-weight: 500; max-width: 480px; }
+    .badges { display: flex; gap: 12px; margin-top: 28px; flex-wrap: wrap; }
+    .badge {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 7px 16px; background: rgba(255,255,255,.12);
+      border: 1px solid rgba(255,255,255,.22); border-radius: 50px;
+      color: #fff; font-size: 13px; font-weight: 600; backdrop-filter: blur(6px);
+    }
+    .hero-phone { width: 200px; flex-shrink: 0; position: relative; }
+    .phone-mock {
+      width: 160px; height: 280px;
+      background: linear-gradient(160deg,#1e40af,#1d4ed8);
+      border-radius: 28px; border: 5px solid rgba(255,255,255,.25);
+      box-shadow: 0 30px 70px rgba(0,0,0,.4), inset 0 0 0 1px rgba(255,255,255,.1);
+      display: flex; align-items: center; justify-content: center;
+      position: relative; animation: float 3.5s ease-in-out infinite;
+    }
+    .phone-mock::before {
+      content: ''; position: absolute; top: 12px;
+      width: 60px; height: 8px; background: rgba(255,255,255,.2); border-radius: 10px;
+    }
+    .wa-circle {
+      width: 76px; height: 76px; background: var(--green-wa); border-radius: 50%;
+      display: flex; align-items: center; justify-content: center; font-size: 38px;
+      box-shadow: 0 0 0 10px rgba(37,211,102,.18), 0 0 0 20px rgba(37,211,102,.08);
+    }
+    .shield-badge {
+      position: absolute; bottom: -12px; right: -20px;
+      width: 50px; height: 50px; background: #fff; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 24px; box-shadow: 0 6px 18px rgba(0,0,0,.2);
+    }
+    @keyframes float { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-12px)} }
+
+    /* ══════ FEATURES STRIP ══════ */
+    .features-strip { background: var(--surface); border-top: 3px solid var(--border); transition: background .3s; }
+    .features-inner {
+      max-width: 1100px; margin: 0 auto; padding: 22px 40px;
+      display: flex; gap: 0; justify-content: space-around;
+    }
+    .feature-item { display: flex; align-items: center; gap: 10px; font-size: 14px; font-weight: 600; color: var(--blue-mid); }
+    [data-theme="dark"] .feature-item { color: var(--blue-neon); }
+    .feature-icon {
+      width: 38px; height: 38px; border-radius: 10px;
+      background: var(--blue-light); display: flex; align-items: center; justify-content: center; font-size: 18px;
+    }
+    [data-theme="dark"] .feature-icon { background: rgba(59,130,246,.18); }
+
+    /* ══════ MAIN ══════ */
+    main { max-width: 1100px; margin: 0 auto; padding: 48px 40px; }
+
+    .section-title { text-align: center; margin-bottom: 36px; }
+    .section-title h2 { font-size: 32px; font-weight: 900; color: var(--text); letter-spacing: -.02em; }
+    .section-title h2 span { color: var(--blue-bright); }
+    [data-theme="dark"] .section-title h2 span { color: #60a5fa; }
+    .section-title p { margin-top: 8px; color: var(--text-muted); font-size: 15px; }
+
+    /* ══════ PRICE TABLE ══════ */
+    .table-wrap {
+      background: var(--surface); border-radius: 22px; overflow: hidden;
+      box-shadow: var(--shadow-lg); border: 2px solid var(--border); transition: background .3s, border-color .3s;
+    }
+    .table-header {
+      background: linear-gradient(90deg, var(--blue-deep) 0%, var(--blue-mid) 100%);
+      display: grid; grid-template-columns: 2.2fr 2fr 1.4fr; padding: 16px 28px;
+    }
+    [data-theme="dark"] .table-header { background: linear-gradient(90deg,#060e24 0%,#0d1b3e 100%); }
+    .th {
+      color: rgba(255,255,255,.9); font-size: 12px; font-weight: 700;
+      letter-spacing: .08em; text-transform: uppercase;
+      display: flex; align-items: center; gap: 8px;
+    }
+    .price-row {
+      display: grid; grid-template-columns: 2.2fr 2fr 1.4fr;
+      padding: 16px 28px; border-bottom: 1px solid var(--border);
+      align-items: center; transition: background .18s; cursor: default;
+    }
+    .price-row:last-child { border-bottom: none; }
+    .price-row:hover { background: var(--row-hover); }
+    .country-cell { display: flex; align-items: center; gap: 12px; font-weight: 700; font-size: 15px; color: var(--text); }
+    .flag { width: 34px; height: 26px; border-radius: 5px; font-size: 22px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .service-cell { display: flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 600; color: var(--text-body); }
+    .wa-dot { width: 28px; height: 28px; background: var(--green-wa); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 14px; }
+    .price-cell { text-align: right; }
+    .price-tag {
+      display: inline-block; font-family: 'Space Mono',monospace; font-weight: 700; font-size: 15px;
+      color: var(--blue-bright); background: var(--blue-light); padding: 5px 14px; border-radius: 50px;
+    }
+    [data-theme="dark"] .price-tag { color: #93c5fd; background: rgba(37,99,235,.18); }
+    .price-tag.expensive { color: #fff; background: linear-gradient(90deg,var(--blue-mid),var(--blue-bright)); }
+    .price-tag.not-sale { background: var(--surface-2); color: var(--text-muted); font-size: 12px; }
+    .price-note { display: block; font-size: 10px; color: #f59e0b; font-weight: 700; text-align: right; margin-top: 3px; letter-spacing: .03em; }
+
+    /* ══════ ORDER FORM SECTION ══════ */
+    #order { scroll-margin-top: 60px; }
+    .order-wrapper {
+      margin-top: 48px;
+      background: var(--surface);
+      border-radius: 24px;
+      border: 2px solid var(--border);
+      box-shadow: var(--shadow-lg);
+      overflow: hidden;
+      transition: background .3s, border-color .3s;
+    }
+    .order-header {
+      background: linear-gradient(135deg,#0a1f6e,#1a3fcb);
+      padding: 28px 36px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+    [data-theme="dark"] .order-header { background: linear-gradient(135deg,#060e24,#0d1b3e); }
+    .order-header-icon {
+      width: 52px; height: 52px; border-radius: 14px;
+      background: rgba(255,255,255,.15); display: flex; align-items: center; justify-content: center; font-size: 26px;
+    }
+    .order-header-text h2 { color: #fff; font-size: 22px; font-weight: 800; margin-bottom: 4px; }
+    .order-header-text p { color: rgba(255,255,255,.7); font-size: 14px; }
+
+    .order-body { padding: 32px 36px; }
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+    .form-group { display: flex; flex-direction: column; gap: 7px; }
+    .form-group.full { grid-column: 1/-1; }
+    .form-group label { font-size: 13px; font-weight: 700; color: var(--text); letter-spacing: .04em; }
+    .form-group input, .form-group select, .form-group textarea {
+      padding: 12px 16px;
+      background: var(--input-bg);
+      border: 2px solid var(--input-border);
+      border-radius: 12px;
+      font-family: 'Plus Jakarta Sans',sans-serif;
+      font-size: 14px;
+      color: var(--text-body);
+      outline: none;
+      transition: border-color .2s, box-shadow .2s, background .3s;
+    }
+    .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+      border-color: var(--blue-bright);
+      box-shadow: 0 0 0 3px rgba(37,99,235,.15);
+    }
+    .form-group textarea { resize: vertical; min-height: 100px; }
+    .form-group select option { background: var(--surface); color: var(--text-body); }
+
+    .form-note {
+      margin-top: 18px;
+      padding: 14px 18px;
+      background: rgba(37,99,235,.08);
+      border: 1px solid rgba(37,99,235,.2);
+      border-radius: 12px;
+      font-size: 13px;
+      color: var(--text-muted);
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+    }
+    [data-theme="dark"] .form-note { background: rgba(37,99,235,.12); border-color: rgba(37,99,235,.3); }
+
+    .btn-submit {
+      margin-top: 24px;
+      width: 100%;
+      padding: 16px;
+      background: linear-gradient(90deg, var(--blue-mid), var(--blue-bright));
+      color: #fff;
+      font-family: 'Plus Jakarta Sans',sans-serif;
+      font-size: 16px;
+      font-weight: 800;
+      border: none;
+      border-radius: 14px;
+      cursor: pointer;
+      transition: transform .2s, box-shadow .2s, opacity .2s;
+      box-shadow: 0 6px 20px rgba(37,99,235,.35);
+      letter-spacing: .02em;
+    }
+    .btn-submit:hover { transform: translateY(-2px); box-shadow: 0 10px 28px rgba(37,99,235,.45); }
+    .btn-submit:active { transform: translateY(0); }
+
+    /* Order success toast */
+    .toast {
+      position: fixed;
+      bottom: 30px; left: 50%;
+      transform: translateX(-50%) translateY(80px);
+      background: #065f46;
+      color: #fff;
+      padding: 14px 28px;
+      border-radius: 50px;
+      font-size: 14px;
+      font-weight: 700;
+      box-shadow: 0 10px 30px rgba(0,0,0,.3);
+      transition: transform .4s cubic-bezier(.34,1.56,.64,1), opacity .3s;
+      opacity: 0;
+      z-index: 9999;
+      pointer-events: none;
+    }
+    .toast.show { transform: translateX(-50%) translateY(0); opacity: 1; }
+
+    /* ══════ CONTACT SECTION ══════ */
+    .contact-section { margin-top: 40px; display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+    .contact-card {
+      background: var(--surface); border-radius: 20px; padding: 28px 32px;
+      box-shadow: var(--shadow-card); border: 2px solid var(--border);
+      display: flex; align-items: center; gap: 18px; transition: background .3s, border-color .3s;
+    }
+    .contact-card.wa-card { background: linear-gradient(135deg,#064e3b,#065f46); border-color: var(--green-wa); }
+    .contact-icon { width: 56px; height: 56px; border-radius: 16px; background: var(--blue-light); display: flex; align-items: center; justify-content: center; font-size: 28px; flex-shrink: 0; }
+    [data-theme="dark"] .contact-icon { background: rgba(59,130,246,.18); }
+    .wa-card .contact-icon { background: rgba(255,255,255,.15); }
+    .contact-info h3 { font-size: 14px; font-weight: 700; color: var(--text); text-transform: uppercase; letter-spacing: .07em; margin-bottom: 4px; }
+    .wa-card .contact-info h3 { color: rgba(255,255,255,.7); }
+    .contact-info a { font-family: 'Space Mono',monospace; font-size: 18px; font-weight: 700; color: var(--blue-bright); text-decoration: none; display: block; }
+    [data-theme="dark"] .contact-info a { color: #93c5fd; }
+    .wa-card .contact-info a { color: var(--green-wa); }
+    .contact-info p { font-size: 12px; color: var(--text-muted); margin-top: 4px; }
+    .wa-card .contact-info p { color: rgba(255,255,255,.6); }
+    .btn-order {
+      display: inline-flex; align-items: center; gap: 8px; margin-top: 14px;
+      padding: 10px 22px; background: var(--green-wa); color: #fff;
+      font-weight: 700; font-size: 14px; border-radius: 50px;
+      text-decoration: none; transition: transform .2s, box-shadow .2s;
+    }
+    .btn-order:hover { transform: translateY(-2px); box-shadow: 0 8px 22px rgba(37,211,102,.4); }
+
+    /* ══════ PERKS ══════ */
+    .perks { margin-top: 40px; display: grid; grid-template-columns: repeat(4,1fr); gap: 16px; }
+    .perk {
+      background: var(--surface); border-radius: 18px; padding: 24px 20px;
+      text-align: center; box-shadow: var(--shadow-card); border: 2px solid var(--border);
+      transition: transform .2s, box-shadow .2s, background .3s, border-color .3s;
+    }
+    .perk:hover { transform: translateY(-4px); box-shadow: var(--shadow-lg); }
+    .perk-icon {
+      width: 52px; height: 52px; border-radius: 14px;
+      background: linear-gradient(135deg,var(--blue-mid),var(--blue-bright));
+      display: flex; align-items: center; justify-content: center;
+      font-size: 24px; margin: 0 auto 14px; box-shadow: 0 6px 18px rgba(37,99,235,.3);
+    }
+    .perk h4 { font-size: 14px; font-weight: 800; color: var(--text); margin-bottom: 5px; text-transform: uppercase; letter-spacing: .04em; }
+    .perk p { font-size: 12px; color: var(--text-muted); line-height: 1.5; }
+
+    /* ══════ FAQ SECTION ══════ */
+    #faq { scroll-margin-top: 60px; }
+    .faq-section { margin-top: 64px; }
+    .faq-intro {
+      background: linear-gradient(135deg,#0a1f6e,#1a3fcb);
+      border-radius: 24px; padding: 36px 40px;
+      display: grid; grid-template-columns: auto 1fr;
+      gap: 28px; align-items: center; margin-bottom: 32px;
+      overflow: hidden; position: relative;
+    }
+    [data-theme="dark"] .faq-intro { background: linear-gradient(135deg,#060e24,#0d1b3e); }
+    .faq-intro::after {
+      content: '📱';
+      position: absolute; right: 40px; top: 50%; transform: translateY(-50%);
+      font-size: 100px; opacity: .08; pointer-events: none;
+    }
+    .faq-intro-icon {
+      width: 72px; height: 72px; border-radius: 20px;
+      background: rgba(255,255,255,.15); display: flex; align-items: center;
+      justify-content: center; font-size: 36px; flex-shrink: 0;
+    }
+    .faq-intro-text h2 { color: #fff; font-size: 26px; font-weight: 900; margin-bottom: 8px; }
+    .faq-intro-text h2 span { color: #60a5fa; }
+    .faq-intro-text p { color: rgba(255,255,255,.75); font-size: 15px; line-height: 1.7; max-width: 560px; }
+
+    .faq-list { display: flex; flex-direction: column; gap: 12px; }
+    .faq-item {
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      transition: background .3s, border-color .3s, box-shadow .2s;
+    }
+    .faq-item:hover { box-shadow: var(--shadow-card); }
+    .faq-question {
+      width: 100%; display: flex; align-items: center; justify-content: space-between;
+      padding: 20px 24px; background: none; border: none; cursor: pointer;
+      font-family: 'Plus Jakarta Sans',sans-serif; font-size: 15px; font-weight: 700;
+      color: var(--text); text-align: left; gap: 16px;
+      transition: color .2s;
+    }
+    .faq-question:hover { color: var(--blue-bright); }
+    [data-theme="dark"] .faq-question:hover { color: #60a5fa; }
+    .faq-icon {
+      width: 28px; height: 28px; border-radius: 50%; background: var(--blue-light);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 16px; flex-shrink: 0; transition: transform .3s, background .2s;
+    }
+    [data-theme="dark"] .faq-icon { background: rgba(59,130,246,.2); }
+    .faq-item.open .faq-icon { transform: rotate(45deg); background: var(--blue-bright); color: #fff; }
+    .faq-answer {
+      max-height: 0; overflow: hidden;
+      transition: max-height .4s cubic-bezier(.4,0,.2,1), padding .3s;
+      padding: 0 24px;
+    }
+    .faq-item.open .faq-answer { max-height: 600px; padding: 0 24px 22px; }
+    .faq-answer p { font-size: 14px; color: var(--text-body); line-height: 1.75; }
+    .faq-answer ul { margin-top: 10px; padding-left: 20px; }
+    .faq-answer ul li { font-size: 14px; color: var(--text-body); line-height: 1.8; }
+    .faq-answer strong { color: var(--blue-bright); }
+    [data-theme="dark"] .faq-answer strong { color: #60a5fa; }
+
+    .nokos-explainer {
+      margin-top: 32px;
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-radius: 24px;
+      padding: 36px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 32px;
+      transition: background .3s, border-color .3s;
+    }
+    .explainer-col h3 { font-size: 18px; font-weight: 800; color: var(--text); margin-bottom: 14px; display: flex; align-items: center; gap: 10px; }
+    .explainer-steps { display: flex; flex-direction: column; gap: 14px; }
+    .step-item { display: flex; align-items: flex-start; gap: 14px; }
+    .step-num {
+      width: 32px; height: 32px; border-radius: 50%;
+      background: linear-gradient(135deg,var(--blue-mid),var(--blue-bright));
+      color: #fff; font-size: 13px; font-weight: 800;
+      display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+    .step-text strong { font-size: 14px; color: var(--text); display: block; margin-bottom: 2px; }
+    .step-text span { font-size: 13px; color: var(--text-muted); }
+
+    /* ══════ OUTER CTA ══════ */
+    .outer-card {
+      margin-top: 28px;
+      background: linear-gradient(135deg,#0a1f6e 0%,#1a3fcb 60%,#2563eb 100%);
+      border-radius: 22px; padding: 32px 36px;
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 20px; position: relative; overflow: hidden;
+    }
+    [data-theme="dark"] .outer-card { background: linear-gradient(135deg,#060e24,#0d1b3e); }
+    .outer-card::before {
+      content: ''; position: absolute; inset: 0;
+      background: radial-gradient(ellipse 60% 80% at 90% 50%, rgba(59,130,246,.22), transparent);
+      pointer-events: none;
+    }
+    .outer-card-text h3 { font-size: 20px; font-weight: 900; color: #fff; margin-bottom: 6px; }
+    .outer-card-text p { color: rgba(255,255,255,.7); font-size: 14px; }
+    .outer-card-text strong { color: #60a5fa; }
+
+    /* ══════ FOOTER ══════ */
+    footer { background: var(--blue-deep); padding: 32px 40px; transition: background .3s; }
+    [data-theme="dark"] footer { background: #040b1c; }
+    .footer-inner {
+      max-width: 1100px; margin: 0 auto;
+      display: flex; align-items: center; justify-content: space-between; gap: 20px;
+    }
+    .footer-brand { color: rgba(255,255,255,.6); font-size: 13px; }
+    .footer-brand strong { color: #fff; font-size: 16px; font-weight: 800; display: block; margin-bottom: 4px; }
+    .footer-badge {
+      display: flex; align-items: center; gap: 10px;
+      background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.15);
+      padding: 10px 20px; border-radius: 50px;
+      color: rgba(255,255,255,.85); font-size: 13px; font-weight: 600;
+    }
+
+    /* ══════ ANIMATIONS ══════ */
+    @keyframes fadeUp { from{opacity:0;transform:translateY(20px)} to{opacity:1;transform:translateY(0)} }
+    .fade-up { animation: fadeUp .55s ease both; }
+    .price-row { animation: fadeUp .4s ease both; }
+    .price-row:nth-child(1){animation-delay:.05s} .price-row:nth-child(2){animation-delay:.10s}
+    .price-row:nth-child(3){animation-delay:.15s} .price-row:nth-child(4){animation-delay:.20s}
+    .price-row:nth-child(5){animation-delay:.25s} .price-row:nth-child(6){animation-delay:.30s}
+    .price-row:nth-child(7){animation-delay:.35s} .price-row:nth-child(8){animation-delay:.40s}
+    .price-row:nth-child(9){animation-delay:.45s} .price-row:nth-child(10){animation-delay:.50s}
+    .price-row:nth-child(11){animation-delay:.55s}
+
+    /* ══════ RESPONSIVE ══════ */
+    @media (max-width: 768px) {
+      nav { padding: 16px 20px; }
+      .hero-body { grid-template-columns: 1fr; padding: 24px 20px 0; }
+      .hero-phone { display: none; }
+      main { padding: 32px 20px; }
+      .sticky-inner { padding: 0 12px; overflow-x: auto; }
+      .features-inner { padding: 18px 20px; gap: 12px; flex-wrap: wrap; }
+      .contact-section { grid-template-columns: 1fr; }
+      .perks { grid-template-columns: repeat(2,1fr); }
+      .table-header, .price-row { padding: 14px 16px; }
+      .outer-card { flex-direction: column; text-align: center; padding: 28px 24px; }
+      .footer-inner { flex-direction: column; text-align: center; }
+      .form-grid { grid-template-columns: 1fr; }
+      .faq-intro { grid-template-columns: 1fr; }
+      .faq-intro::after { display: none; }
+      .nokos-explainer { grid-template-columns: 1fr; }
+      .order-body { padding: 24px 20px; }
+      .order-header { padding: 24px 20px; }
+    }
+    @media (max-width: 480px) {
+      .perks { grid-template-columns: 1fr 1fr; }
+      h1 { font-size: 38px; }
+      .th { font-size: 10px; }
+      .country-cell { font-size: 13px; }
+      .price-tag { font-size: 13px; }
+      .nav-link { font-size: 12px; padding: 14px 10px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ══════ HERO ══════ -->
+<header class="hero">
+  <div class="blob blob-1"></div>
+  <div class="blob blob-2"></div>
+  <nav>
+    <a href="#" class="logo">
+      <div class="logo-icon">R</div>
+      <div class="logo-text">
+        <strong>Rulkosify</strong>
+        <span>Solusi Nomor Virtual Terpercaya</span>
+      </div>
+    </a>
+    <div class="nav-cta">
+      <button class="theme-toggle" id="themeToggle" title="Ganti tema"></button>
+      <a href="https://wa.me/6283194151583" class="btn-wa" target="_blank">💬 Chat Admin</a>
+    </div>
+  </nav>
+  <div class="hero-body fade-up">
+    <div>
+      <div class="hero-tag">🔥 <span>#1</span> Nokos WhatsApp Indonesia</div>
+      <h1>DAFTAR HARGA<br><em>NOKOS WA</em></h1>
+      <p class="hero-sub">Nomor virtual WhatsApp untuk semua negara — proses instan, harga terjangkau, tanpa SIM fisik.</p>
+      <div class="badges">
+        <div class="badge">🛡️ Aman</div>
+        <div class="badge">⚡ Cepat</div>
+        <div class="badge">👍 Terpercaya</div>
+        <div class="badge">🕐 Support 24/7</div>
+      </div>
+    </div>
+    <div class="hero-phone">
+      <div class="phone-mock">
+        <div class="wa-circle">📱</div>
+        <div class="shield-badge">✅</div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- ══════ STICKY NAV ══════ -->
+<div class="sticky-nav">
+  <div class="sticky-inner">
+    <a href="#harga" class="nav-link active">🏷️ Harga</a>
+    <a href="#order" class="nav-link">📋 Form Order</a>
+    <a href="#faq" class="nav-link">❓ FAQ & Nokos</a>
+    <div class="nav-spacer"></div>
+    <a href="https://wa.me/6283194151583" class="nav-link" target="_blank" style="color:var(--green-wa)">💬 WhatsApp</a>
+  </div>
+</div>
+
+<!-- ══════ FEATURES STRIP ══════ -->
+<div class="features-strip">
+  <div class="features-inner">
+    <div class="feature-item"><div class="feature-icon">⚡</div>Proses Cepat & Instan</div>
+    <div class="feature-item"><div class="feature-icon">🔒</div>Nomor Stabil & Terpercaya</div>
+    <div class="feature-item"><div class="feature-icon">🛡️</div>Privasi, Tanpa SIM Fisik</div>
+    <div class="feature-item"><div class="feature-icon">🎧</div>Support 24/7</div>
+  </div>
+</div>
+
+<!-- ══════ MAIN ══════ -->
+<main>
+
+  <!-- HARGA -->
+  <div id="harga" style="scroll-margin-top:60px">
+    <div class="section-title">
+      <h2>Harga <span>Nokos WA</span> per OTP</h2>
+      <p>Pilih negara yang kamu butuhkan — bayar sekali per OTP</p>
+    </div>
+    <div class="table-wrap">
+      <div class="table-header">
+        <div class="th">🌐 Negara</div>
+        <div class="th">📱 Layanan</div>
+        <div class="th" style="justify-content:flex-end">🏷️ Harga / OTP</div>
+      </div>
+      <div class="price-row">
+        <div class="country-cell"><div class="flag">🇮🇩</div>Indonesia</div>
+        <div class="service-cell"><div class="wa-dot">💬</div>WhatsApp</div>
+        <div class="price-cell"><span class="price-tag">Rp 7.000</span></div>
+      </div>
+      <div class="price-row">
+        <div class="country-cell"><div class="flag">🇲🇾</div>Malaysia</div>
+        <div class="service-cell"><div class="wa-dot">💬</div>WhatsApp</div>
+        <div class="price-cell"><span class="price-tag">Rp 10.000</span></div>
+      </div>
+      <div class="price-row">
+        <div class="country-cell"><div class="flag">🇹🇭</div>Thailand</div>
+        <div class="service-cell"><div class="wa-dot">💬</div>WhatsApp</div>
+        <div class="price-cell"><span class="price-tag">Rp 10.000</span></div>
+      </div>
+      <div class="price-row">
+        <div class="country-cell"><div class="flag">🇰🇭</div>Cambodia</div>
+        <div class="service-cell"><div class="wa-dot">💬</div>WhatsApp</div>
+        <div class="price-cell"><span class="price-tag">Rp 15.000</span></div>
+      </div>
+      <div class="price-row">
+        <div class="country-cell"><div class="flag">🇹🇱</div>Timor Leste</div>
+        <div class="service-cell"><div class="wa-dot">💬</div>WhatsApp</div>
+        <div class="price-cell"><span class="price-tag">Rp 20.000</span></div>
+      </div>
+      <div class="price-row">
+        <div class="country-cell"><div class="flag">🇧🇳</div>Brunei</div>
+        <div class="service-cell"><div class="wa-dot">💬</div>WhatsApp</div>
+        <div class="price-cell"><span class="price-tag">Rp 10.000</span></div>
+      </div>
+      <div class="price-row">
+        <div class="country-cell"><div class="flag">🇵🇭</div>Filipina</div>
+        <div class="service-cell"><div class="wa-dot">💬</div>WhatsApp</div>
+        <div class="price-cell"><span class="price-tag not-sale">Not for sale yet</span></div>
+      </div>
+      <div class="price-row">
+        <div class="country-cell"><div class="flag">🇲🇲</div>Myanmar</div>
+        <div class="service-cell"><div class="wa-dot">💬</div>WhatsApp</div>
+        <div class="price-cell"><span class="price-tag">Rp 20.000</span></div>
+      </div>
+      <div class="price-row">
+        <div class="country-cell"><div class="flag">🇻🇳</div>Vietnam</div>
+        <div class="service-cell"><div class="wa-dot">💬</div>WhatsApp</div>
+        <div class="price-cell"><span class="price-tag">Rp 10.000</span></div>
+      </div>
+      <div class="price-row">
+        <div class="country-cell"><div class="flag">🇱🇦</div>Laos</div>
+        <div class="service-cell"><div class="wa-dot">💬</div>WhatsApp</div>
+        <div class="price-cell"><span class="price-tag">Rp 15.000</span></div>
+      </div>
+      <div class="price-row">
+        <div class="country-cell"><div class="flag">🇸🇬</div>Singapore</div>
+        <div class="service-cell"><div class="wa-dot">💬</div>WhatsApp</div>
+        <div class="price-cell">
+          <span class="price-tag expensive">Rp 230.000</span>
+          <span class="price-note">⚠️ Harga lebih mahal</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CONTACT -->
+  <div class="contact-section">
+    <div class="contact-card wa-card">
+      <div class="contact-icon">💬</div>
+      <div class="contact-info">
+        <h3>WhatsApp Admin</h3>
+        <a href="https://wa.me/6283194151583" target="_blank">+62 831-9415-1583</a>
+        <p>Chat langsung dengan admin kami</p>
+        <a href="https://wa.me/6283194151583" class="btn-order" target="_blank">📲 Pesan Sekarang</a>
+      </div>
+    </div>
+    <div class="contact-card">
+      <div class="contact-icon">🌍</div>
+      <div class="contact-info">
+        <h3>Negara Lainnya</h3>
+        <span style="font-size:15px;font-weight:700;color:var(--text);display:block;margin-bottom:4px">Eropa, Timur Tengah & Lainnya</span>
+        <p>Untuk negara di luar daftar, silakan hubungi admin via WhatsApp untuk konfirmasi ketersediaan dan harga.</p>
+        <a href="https://wa.me/6283194151583" class="btn-order" target="_blank" style="background:var(--blue-bright);margin-top:14px;display:inline-flex">💬 Tanya Admin</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- PERKS -->
+  <div class="perks">
+    <div class="perk"><div class="perk-icon">⚡</div><h4>Proses Cepat</h4><p>Aktivasi instan setelah pembayaran dikonfirmasi</p></div>
+    <div class="perk"><div class="perk-icon">🔒</div><h4>Nomor Stabil</h4><p>Aman & terpercaya untuk semua kebutuhan</p></div>
+    <div class="perk"><div class="perk-icon">🛡️</div><h4>Privasi Terjaga</h4><p>Tanpa SIM fisik, identitas tetap aman</p></div>
+    <div class="perk"><div class="perk-icon">🎧</div><h4>Support 24/7</h4><p>Tim siap membantu kapan saja kamu butuhkan</p></div>
+  </div>
+
+  <!-- ══════ FORM ORDER ══════ -->
+  <div id="order" class="order-wrapper">
+    <div class="order-header">
+      <div class="order-header-icon">📋</div>
+      <div class="order-header-text">
+        <h2>Form Order Nokos WA</h2>
+        <p>Isi data di bawah, admin kami akan segera memproses pesananmu via WhatsApp</p>
+      </div>
+    </div>
+    <div class="order-body">
+      <div class="form-grid">
+        <div class="form-group">
+          <label>👤 Nama Lengkap *</label>
+          <input type="text" id="f-name" placeholder="Contoh: Budi Santoso" />
+        </div>
+        <div class="form-group">
+          <label>📱 Nomor WhatsApp Kamu *</label>
+          <input type="tel" id="f-phone" placeholder="Contoh: 08123456789" />
+        </div>
+        <div class="form-group">
+          <label>🌐 Pilih Negara Nokos *</label>
+          <select id="f-country">
+            <option value="">-- Pilih Negara --</option>
+            <option value="Indonesia – Rp 7.000">🇮🇩 Indonesia – Rp 7.000</option>
+            <option value="Malaysia – Rp 10.000">🇲🇾 Malaysia – Rp 10.000</option>
+            <option value="Thailand – Rp 10.000">🇹🇭 Thailand – Rp 10.000</option>
+            <option value="Cambodia – Rp 15.000">🇰🇭 Cambodia – Rp 15.000</option>
+            <option value="Timor Leste – Rp 20.000">🇹🇱 Timor Leste – Rp 20.000</option>
+            <option value="Brunei – Rp 10.000">🇧🇳 Brunei – Rp 10.000</option>
+            <option value="Myanmar – Rp 20.000">🇲🇲 Myanmar – Rp 20.000</option>
+            <option value="Vietnam – Rp 10.000">🇻🇳 Vietnam – Rp 10.000</option>
+            <option value="Laos – Rp 15.000">🇱🇦 Laos – Rp 15.000</option>
+            <option value="Singapore – Rp 230.000">🇸🇬 Singapore – Rp 230.000</option>
+            <option value="Negara Lain (Eropa/Timur Tengah)">🌍 Negara Lain (Eropa/Timur Tengah)</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>🔢 Jumlah OTP *</label>
+          <input type="number" id="f-qty" placeholder="Contoh: 1" min="1" max="100" value="1" />
+        </div>
+        <div class="form-group full">
+          <label>💬 Catatan Tambahan (opsional)</label>
+          <textarea id="f-note" placeholder="Contoh: butuh cepat, untuk keperluan bisnis, dll…"></textarea>
+        </div>
+      </div>
+
+      <div class="form-note">
+        <span style="font-size:18px;flex-shrink:0">ℹ️</span>
+        <span>Setelah mengklik tombol di bawah, kamu akan diarahkan ke WhatsApp admin dengan detail pesanan yang sudah terisi otomatis. Konfirmasi pembayaran dilakukan melalui WhatsApp.</span>
+      </div>
+
+      <button class="btn-submit" onclick="submitOrder()">
+        🚀 Kirim Order via WhatsApp
+      </button>
+    </div>
+  </div>
+
+  <!-- ══════ FAQ & NOKOS ══════ -->
+  <div id="faq" class="faq-section">
+    <div class="faq-intro">
+      <div class="faq-intro-icon">💡</div>
+      <div class="faq-intro-text">
+        <h2>Apa Itu <span>Nokos</span> (Nomor Kosong)?</h2>
+        <p>
+          <strong style="color:#fff">Nokos</strong> atau <strong style="color:#fff">Nomor Kosong</strong> adalah nomor telepon virtual yang bisa digunakan untuk menerima kode OTP (One-Time Password) dari WhatsApp — <em>tanpa perlu SIM card fisik</em>. Nomor ini aktif sementara, hanya untuk keperluan verifikasi sekali pakai, sehingga privasi kamu tetap terjaga penuh.
+        </p>
+      </div>
+    </div>
+
+    <!-- Cara kerja + kegunaan -->
+    <div class="nokos-explainer">
+      <div class="explainer-col">
+        <h3>⚙️ Cara Kerja Nokos WA</h3>
+        <div class="explainer-steps">
+          <div class="step-item">
+            <div class="step-num">1</div>
+            <div class="step-text">
+              <strong>Pilih Negara & Pesan</strong>
+              <span>Pilih negara nomor yang kamu butuhkan, lalu pesan melalui admin atau form order.</span>
+            </div>
+          </div>
+          <div class="step-item">
+            <div class="step-num">2</div>
+            <div class="step-text">
+              <strong>Bayar & Konfirmasi</strong>
+              <span>Lakukan pembayaran sesuai harga, kirim bukti transfer ke admin WhatsApp.</span>
+            </div>
+          </div>
+          <div class="step-item">
+            <div class="step-num">3</div>
+            <div class="step-text">
+              <strong>Terima Nomor Virtual</strong>
+              <span>Admin mengirimkan nomor aktif. Masukkan nomor ini saat registrasi WhatsApp.</span>
+            </div>
+          </div>
+          <div class="step-item">
+            <div class="step-num">4</div>
+            <div class="step-text">
+              <strong>Dapatkan Kode OTP</strong>
+              <span>Admin meneruskan kode OTP yang masuk ke nomor tersebut kepadamu secara real-time.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="explainer-col">
+        <h3>✅ Kegunaan Nokos WA</h3>
+        <div class="explainer-steps">
+          <div class="step-item">
+            <div class="step-num">🔑</div>
+            <div class="step-text">
+              <strong>Buat Akun WA Baru</strong>
+              <span>Daftarkan akun WhatsApp tambahan tanpa perlu membeli SIM card fisik baru.</span>
+            </div>
+          </div>
+          <div class="step-item">
+            <div class="step-num">🌍</div>
+            <div class="step-text">
+              <strong>Nomor Negara Tertentu</strong>
+              <span>Butuh nomor Malaysia, Thailand, atau Singapore? Bisa disediakan tanpa harus ke luar negeri.</span>
+            </div>
+          </div>
+          <div class="step-item">
+            <div class="step-num">🔒</div>
+            <div class="step-text">
+              <strong>Jaga Privasi</strong>
+              <span>Nomor pribadi kamu tidak perlu diekspos untuk keperluan registrasi akun bisnis.</span>
+            </div>
+          </div>
+          <div class="step-item">
+            <div class="step-num">💼</div>
+            <div class="step-text">
+              <strong>Keperluan Bisnis Online</strong>
+              <span>Cocok untuk seller online, dropshipper, atau siapapun yang butuh banyak akun WA.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- FAQ Accordion -->
+    <div class="section-title" style="margin-top:40px;margin-bottom:24px">
+      <h2>Pertanyaan yang <span>Sering Ditanyakan</span></h2>
+    </div>
+
+    <div class="faq-list">
+      <div class="faq-item">
+        <button class="faq-question" onclick="toggleFaq(this)">
+          Apakah nokos WA aman digunakan?
+          <div class="faq-icon">+</div>
+        </button>
+        <div class="faq-answer">
+          <p>Ya, nokos WA yang kami sediakan <strong>aman</strong> digunakan untuk keperluan verifikasi OTP. Nomor tidak terhubung ke identitas pribadimu, sehingga privasi terjaga. Kami sudah melayani ratusan pelanggan dengan reputasi terpercaya.</p>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-question" onclick="toggleFaq(this)">
+          Berapa lama kode OTP bisa diterima setelah order?
+          <div class="faq-icon">+</div>
+        </button>
+        <div class="faq-answer">
+          <p>Proses sangat cepat — setelah pembayaran dikonfirmasi, nomor aktif akan dikirimkan dalam <strong>hitungan menit</strong>. Kode OTP yang masuk ke nomor tersebut langsung kami teruskan secara real-time.</p>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-question" onclick="toggleFaq(this)">
+          Apa bedanya harga per OTP dan nomor permanen?
+          <div class="faq-icon">+</div>
+        </button>
+        <div class="faq-answer">
+          <p><strong>Harga per OTP</strong> artinya kamu membayar hanya untuk satu kali penerimaan kode verifikasi. Cocok jika hanya butuh satu akun WA baru. Untuk kebutuhan <strong>nomor aktif jangka panjang</strong>, silakan tanyakan langsung ke admin untuk paket khusus.</p>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-question" onclick="toggleFaq(this)">
+          Apa saja metode pembayaran yang diterima?
+          <div class="faq-icon">+</div>
+        </button>
+        <div class="faq-answer">
+          <p>Kami menerima berbagai metode pembayaran, antara lain:</p>
+          <ul>
+            <li>Transfer Bank (BCA, Mandiri, BRI, BNI)</li>
+            <li>E-wallet (GoPay, OVO, DANA, ShopeePay)</li>
+            <li>QRIS</li>
+          </ul>
+          <p style="margin-top:8px">Konfirmasi pembayaran langsung via WhatsApp admin.</p>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-question" onclick="toggleFaq(this)">
+          Bagaimana jika OTP tidak masuk atau gagal?
+          <div class="faq-icon">+</div>
+        </button>
+        <div class="faq-answer">
+          <p>Jika kode OTP tidak masuk dalam waktu 5 menit, <strong>admin siap membantu</strong> dengan mengganti nomor atau melakukan percobaan ulang. Kepuasan pelanggan adalah prioritas kami — tidak perlu khawatir!</p>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-question" onclick="toggleFaq(this)">
+          Apakah tersedia nokos untuk negara Eropa atau Timur Tengah?
+          <div class="faq-icon">+</div>
+        </button>
+        <div class="faq-answer">
+          <p>Ya! Untuk negara-negara di luar daftar seperti <strong>Eropa, Timur Tengah, Amerika</strong>, dan lainnya, silakan hubungi admin WhatsApp kami di <strong>+62 831-9415-1583</strong>. Kami akan konfirmasi ketersediaan dan harga sesuai negara yang dibutuhkan.</p>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-question" onclick="toggleFaq(this)">
+          Apakah nokos bisa digunakan untuk aplikasi selain WhatsApp?
+          <div class="faq-icon">+</div>
+        </button>
+        <div class="faq-answer">
+          <p>Saat ini layanan kami fokus pada <strong>WhatsApp OTP</strong>. Untuk kebutuhan verifikasi platform lain seperti Telegram, Instagram, atau lainnya, silakan tanyakan langsung ke admin untuk informasi ketersediaan.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- OUTER CTA -->
+  <div class="outer-card" style="margin-top:48px">
+    <div class="outer-card-text">
+      <h3>🌟 Layanan Premium Kualitas Terbaik</h3>
+      <p>Rulkosify berkomitmen memberikan layanan nomor virtual berkualitas dengan proses <strong>cepat, aman, dan terpercaya</strong>.</p>
+    </div>
+    <a href="https://wa.me/6283194151583" class="btn-wa" target="_blank" style="font-size:15px;padding:14px 30px;white-space:nowrap">
+      🚀 Order Sekarang
+    </a>
+  </div>
+
+</main>
+
+<!-- ══════ FOOTER ══════ -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <strong>Rulkosify</strong>
+      Solusi Nomor Virtual Terpercaya — © 2025 Rulkosify. All rights reserved.
+    </div>
+    <div class="footer-badge">⭐ Layanan Premium &nbsp;|&nbsp; Kualitas Terbaik</div>
+  </div>
+</footer>
+
+<!-- TOAST -->
+<div class="toast" id="toast">✅ Pesanan dikirim! Admin akan segera membalas via WhatsApp.</div>
+
+<script>
+  /* ── DARK MODE ── */
+  const toggle = document.getElementById('themeToggle');
+  const html = document.documentElement;
+
+  // Load saved preference
+  const saved = localStorage.getItem('rulkosify-theme') || 'light';
+  html.setAttribute('data-theme', saved);
+
+  toggle.addEventListener('click', () => {
+    const current = html.getAttribute('data-theme');
+    const next = current === 'light' ? 'dark' : 'light';
+    html.setAttribute('data-theme', next);
+    localStorage.setItem('rulkosify-theme', next);
+  });
+
+  /* ── FAQ ACCORDION ── */
+  function toggleFaq(btn) {
+    const item = btn.closest('.faq-item');
+    const isOpen = item.classList.contains('open');
+    // Close all
+    document.querySelectorAll('.faq-item.open').forEach(el => el.classList.remove('open'));
+    if (!isOpen) item.classList.add('open');
+  }
+
+  /* ── ORDER FORM ── */
+  function submitOrder() {
+    const name    = document.getElementById('f-name').value.trim();
+    const phone   = document.getElementById('f-phone').value.trim();
+    const country = document.getElementById('f-country').value;
+    const qty     = document.getElementById('f-qty').value;
+    const note    = document.getElementById('f-note').value.trim();
+
+    if (!name || !phone || !country) {
+      alert('⚠️ Mohon lengkapi nama, nomor WhatsApp, dan pilihan negara terlebih dahulu.');
+      return;
+    }
+
+    const msg = [
+      '🛒 *PESANAN NOKOS WA – Rulkosify*',
+      '━━━━━━━━━━━━━━━━━━',
+      `👤 *Nama:* ${name}`,
+      `📱 *WA Pemesan:* ${phone}`,
+      `🌐 *Negara:* ${country}`,
+      `🔢 *Jumlah OTP:* ${qty}`,
+      note ? `💬 *Catatan:* ${note}` : '',
+      '━━━━━━━━━━━━━━━━━━',
+      'Mohon konfirmasi ketersediaan dan total pembayaran. Terima kasih! 🙏'
+    ].filter(Boolean).join('\n');
+
+    const waUrl = `https://wa.me/6283194151583?text=${encodeURIComponent(msg)}`;
+    window.open(waUrl, '_blank');
+
+    showToast();
+  }
+
+  function showToast() {
+    const toast = document.getElementById('toast');
+    toast.classList.add('show');
+    setTimeout(() => toast.classList.remove('show'), 4000);
+  }
+
+  /* ── ACTIVE NAV HIGHLIGHT ── */
+  const sections = ['harga','order','faq'];
+  const navLinks = document.querySelectorAll('.nav-link');
+
+  window.addEventListener('scroll', () => {
+    let current = 'harga';
+    sections.forEach(id => {
+      const el = document.getElementById(id);
+      if (el && window.scrollY >= el.offsetTop - 120) current = id;
+    });
+    navLinks.forEach(l => {
+      l.classList.toggle('active', l.getAttribute('href') === `#${current}`);
+    });
+  }, { passive: true });
+</script>
+</body>
+</html>
